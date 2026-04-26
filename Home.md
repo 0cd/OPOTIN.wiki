@@ -19,12 +19,14 @@
 |------|---------------|
 | 🏗️ [Architecture](Architecture) | System design, data flow, monorepo structure |
 | ✨ [Features](Features) | All key highlights across client, server, and admin |
-| 🔌 [API Reference](API-Reference) | Every endpoint, method, auth requirement, and request body |
-| 🚀 [Setup & Configuration](Setup-and-Configuration) | Install, configure, and run locally in 4 steps |
-| 🛠️ [Tech Stack](Tech-Stack) | Every technology and why it's used |
-| 🌍 [Deployment](Deployment) | Production infra, CI/CD, useful commands |
-| 👥 [Team](Team) | People, roles, and responsibilities |
-| 🩺 [Troubleshooting](Troubleshooting) | Common problems and their fixes |
+| 🔌 [API Reference](API) | Endpoints, methods, authentication, request/response formats |
+| 🤖 [Copilot Agent Configuration](Copilot-Agent-Configuration) | AI agent setup, knowledge base mapping, response rules |
+| 🚀 [Setup & Configuration](Setup) | Install, configure, and run locally in simple steps |
+| 🛠️ [Tech Stack](Tech-Stack) | Technologies used and their roles |
+| 🌍 [Deployment](Deployment) | Production infrastructure, CI/CD, and commands |
+| 👥 [Team](Team) | Team members and responsibilities |
+| 🩺 [Troubleshooting](Troubleshooting) | Common issues and fixes |
+
 
 ---
 
