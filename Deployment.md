@@ -144,6 +144,61 @@ To check certificate expiry:
 sudo certbot certificates
 ```
 
+
+---
+
+## 🔧 Nginx Configuration
+
+Below is the production Nginx configuration used to serve the OPOTIN frontend and proxy API requests to the backend server.
+
+> ⚠️ Replace `<YOUR_DOMAIN>` and `<PATH_TO_OPOTIN>` with your actual domain and project path.
+
+```nginx
+server {
+    server_name <YOUR_DOMAIN>;
+    root <PATH_TO_OPOTIN>/client/dist;
+    index index.html;
+ 
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+ 
+    location /conversation {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+ 
+    location /feedback {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+ 
+    # SSL managed by Certbot
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/<YOUR_DOMAIN>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<YOUR_DOMAIN>/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+}
+ 
+server {
+    if ($host = <YOUR_DOMAIN>) {
+        return 301 https://$host$request_uri;
+    }
+    listen 80;
+    server_name <YOUR_DOMAIN>;
+    return 404;
+}
+---
+
 ---
 
 **→ Next:** [🩺 Troubleshooting](Troubleshooting) · [🔌 API Reference](API-Reference)
