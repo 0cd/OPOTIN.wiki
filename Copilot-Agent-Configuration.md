@@ -149,3 +149,7 @@ This configuration ensures that OPOTIN:
 - Avoids hallucination
 - Always includes **verified sources**
 - Delivers a **reliable student support experience**
+
+---
+
+**→ Next:** [🚀 Setup & Configuration](Setup-and-Configuration) · [🌍 Deployment](Deployment)
